@@ -1,0 +1,11 @@
+# Nixpacks config for Railway
+# Installs system libraries needed by Pillow/ReportLab and pins Python.
+
+[phases.setup]
+nixPkgs = ["python311", "gcc", "zlib", "freetype", "libjpeg", "libpng"]
+
+[phases.install]
+cmds = ["python -m pip install --upgrade pip", "pip install -r requirements.txt"]
+
+[start]
+cmd = "python app.py"
